@@ -5,7 +5,7 @@ class User {
     const query = `
       INSERT INTO users (name, email, password, age, sex, role_id) 
       VALUES ($1, $2, $3, $4, $5, $6) 
-      RETURNING userid, name, email, age, sex, role_id, created_at
+      RETURNING userid, name, email, age, sex, role_id
     `;
     const values = [name, email, password, age, sex, role_id];
     const result = await db.query(query, values);
