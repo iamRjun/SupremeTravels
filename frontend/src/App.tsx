@@ -1,13 +1,21 @@
-import TestConnection from "./components/TestConnection";
+// src/App.tsx
+import React from "react";
+import { Provider } from "react-redux";
+import { BrowserRouter as Router } from "react-router-dom";
+import { store } from "./app/store";
+import AppRoutes from "./routes/AppRoutes";
+import "./styles/global.css";
 
-function App() {
+const App: React.FC = () => {
   return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold mb-4">Supreme Travels</h1>
-
-      <TestConnection />
-    </div>
+    <Provider store={store}>
+      <Router>
+        <div className="min-h-screen bg-gray-50">
+          <AppRoutes />
+        </div>
+      </Router>
+    </Provider>
   );
-}
+};
 
 export default App;
